@@ -20,13 +20,9 @@
     <hr v-if="stacIndex.length > 0">
     <b-form-group v-if="stacIndex.length > 0" class="stac-index">
       <template #label>
-        <i18n-t keypath="index.selectStacIndex" tag="span" scope="global">
-          <template #stacIndex>
-            <a href="https://stacindex.org" target="_blank" rel="noopener noreferrer">STAC Index</a>
-          </template>
-        </i18n-t>
+        <span>... or select one of the stac-geoparquet examples:</span>
       </template>
-      <b-list-group> 
+      <b-list-group>
         <template v-for="catalog in stacIndex" :key="catalog.id">
           <b-list-group-item
             v-if="show(catalog)" button
@@ -35,8 +31,7 @@
           >
             <div class="d-flex justify-content-between align-items-baseline mb-1">
               <strong>{{ catalog.title }}</strong>
-              <b-badge v-if="catalog.isApi" variant="danger">{{ $t('index.api') }}</b-badge>
-              <b-badge v-else variant="success">{{ $t('index.catalog') }}</b-badge>
+              <b-badge variant="info">stac-geoparquet</b-badge>
             </div>
             <Description :description="catalog.summary" compact />
           </b-list-group-item>
@@ -51,7 +46,50 @@ import { mapGetters } from "vuex";
 import { defineComponent } from 'vue';
 import Description from '../components/Description.vue';
 import Utils from '../utils';
-import axios from "axios";
+const examples = [
+  {
+    id: 'dep',
+    title: 'Digital Earth Pacific: Aboveground Carbon (Sentinel-2, 10 m)',
+    url: 'https://dep-public-data.s3.us-west-2.amazonaws.com/dep_s2_agc/0-1-5/dep_s2_agc_0-1-5_items.parquet',
+    summary: '4,097 items, 0.5 MB, items crossing the antimeridian'
+  },
+  {
+    id: 'naip',
+    title: 'NAIP (sample)',
+    url: 'https://raw.githubusercontent.com/developmentseed/labs-375-stac-geoparquet-backend/refs/heads/main/data/naip.parquet',
+    summary: '10,000 items in AZ, CO, KS, NE, NM, OK, UT and WY, 1.9 MB'
+  },
+  {
+    id: 'hls',
+    title: 'HLS Landsat (HLSL30 v2.0), May 2025',
+    url: 'https://nasa-maap-data-store.s3.us-west-2.amazonaws.com/file-staging/nasa-map/hls-stac-geoparquet-archive/v2/HLSL30_2.0/year=2025/month=5/HLSL30_2.0-2025-5.parquet',
+    summary: '171,586 items, 40 MB, from the [HLS STAC GeoParquet Archive](https://maap-project.github.io/hls-stac-geoparquet-archive/)'
+  },
+  {
+    id: 's2-2024-01',
+    title: 'Sentinel-2 L2A, January 2024',
+    url: 'https://data.source.coop/developmentseed/stac-geoparquet/sentinel-2-layout-benchmark-2023-2024-dd27913/H/year=2024/month=01/sentinel-2-l2a-2024-01.parquet',
+    summary: '297,467 items, 190 MB, copied from Microsoft Planetary Computer by [Development Seed](https://source.coop/developmentseed/stac-geoparquet)'
+  },
+  {
+    id: 's2-2024-q1',
+    title: 'Sentinel-2 L2A, Q1 2024',
+    url: 'https://data.source.coop/developmentseed/stac-geoparquet/sentinel-2-layout-benchmark-2023-2024-dd27913/B/year=2024/quarter=Q1/sentinel-2-l2a-2024-Q1.parquet',
+    summary: '1,017,006 items, 592 MB, copied from Microsoft Planetary Computer by [Development Seed](https://source.coop/developmentseed/stac-geoparquet)'
+  },
+  {
+    id: 'landsat-slim',
+    title: 'Landsat Collection 2 Level-2 (slim)',
+    url: 'https://data.source.coop/cholmes/stac-geoparquet-public/slim/landsat-stac.parquet',
+    summary: '8,467,250 items, 1.3 GB, without assets'
+  },
+  {
+    id: 's2-slim',
+    title: 'Sentinel-2 L2A (slim)',
+    url: 'https://data.source.coop/cholmes/stac-geoparquet-public/slim/s2-stac.parquet',
+    summary: '28,146,662 items, 7 GB, without assets'
+  }
+];
 
 export default defineComponent({
   name: "SelectDataSource",
@@ -90,18 +128,11 @@ export default defineComponent({
       }
     }
   },
-  async created() {
+  created() {
     // Reset loaded STAC catalog
     this.$store.commit('resetCatalog', true);
-    // Load entries from STAC Index
-    try {
-      let response = await axios.get('https://stacindex.org/api/catalogs');
-      if(Array.isArray(response.data)) {
-        this.stacIndex = response.data;
-      }
-    } catch (error) {
-      console.error('Failed to load STAC Index:', error);
-    }
+    // Demo: stac-geoparquet examples instead of STAC Index
+    this.stacIndex = examples;
   },
   methods: {
     show(catalog) {
