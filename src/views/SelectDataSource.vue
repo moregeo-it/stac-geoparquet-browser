@@ -48,6 +48,12 @@ import Description from '../components/Description.vue';
 import Utils from '../utils';
 const examples = [
   {
+    id: 'collections',
+    title: 'Collections of the examples (proposal for stac-geoparquet Collections)',
+    url: new URL(`${import.meta.env.BASE_URL}examples/collections.parquet`, window.location.origin).toString(),
+    summary: 'The original Collections of five examples below in a stac-geoparquet file as proposed in [stac-geoparquet-spec#52](https://github.com/radiantearth/stac-geoparquet-spec/pull/52), each with an asset (role `collection-mirror`) that leads to its Items'
+  },
+  {
     id: 'dep',
     title: 'Digital Earth Pacific: Aboveground Carbon (Sentinel-2, 10 m)',
     url: 'https://dep-public-data.s3.us-west-2.amazonaws.com/dep_s2_agc/0-1-5/dep_s2_agc_0-1-5_items.parquet',
