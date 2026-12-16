@@ -51,7 +51,7 @@ const examples = [
     id: 'collections',
     title: 'Collections of the examples (proposal for stac-geoparquet Collections)',
     url: new URL(`${import.meta.env.BASE_URL}examples/collections.parquet`, window.location.origin).toString(),
-    summary: 'The original Collections of five examples below in a stac-geoparquet file as proposed in [stac-geoparquet-spec#52](https://github.com/radiantearth/stac-geoparquet-spec/pull/52), each with an asset (role `collection-mirror`) that leads to its Items'
+    summary: 'The original Collections of four examples below in a stac-geoparquet file as proposed in [stac-geoparquet-spec#52](https://github.com/radiantearth/stac-geoparquet-spec/pull/52), each with an asset (role `collection-mirror`) that leads to its Items'
   },
   {
     id: 'dep',
@@ -82,12 +82,6 @@ const examples = [
     title: 'Sentinel-2 L2A, Q1 2024',
     url: 'https://data.source.coop/developmentseed/stac-geoparquet/sentinel-2-layout-benchmark-2023-2024-dd27913/B/year=2024/quarter=Q1/sentinel-2-l2a-2024-Q1.parquet',
     summary: '1,017,006 items, 592 MB, copied from Microsoft Planetary Computer by [Development Seed](https://source.coop/developmentseed/stac-geoparquet)'
-  },
-  {
-    id: 'landsat-slim',
-    title: 'Landsat Collection 2 Level-2 (slim)',
-    url: 'https://data.source.coop/cholmes/stac-geoparquet-public/slim/landsat-stac.parquet',
-    summary: '8,467,250 items, 1.3 GB, without assets'
   },
   {
     id: 's2-slim',

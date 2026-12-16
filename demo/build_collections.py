@@ -34,10 +34,6 @@ SOURCES = [
         "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-2-l2a",
         "https://data.source.coop/developmentseed/stac-geoparquet/sentinel-2-layout-benchmark-2023-2024-dd27913/H/year=2024/month=01/sentinel-2-l2a-2024-01.parquet",
     ),
-    (
-        "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2",
-        "https://data.source.coop/cholmes/stac-geoparquet-public/slim/landsat-stac.parquet",
-    ),
 ]
 
 # Columns of Collections in the proposal, all other fields go into "content"
